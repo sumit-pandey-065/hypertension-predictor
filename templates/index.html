@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Hypertension Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hypertension Predictor</h1>
+<p>Enter Health Details</p>
+
+<form action="/predict" method="post">
+
+<div class="grid">
+
+<select name="sex">
+<option value="">Gender</option>
+<option value="1">Male</option>
+<option value="0">Female</option>
+</select>
+
+<input type="number" name="age" placeholder="Age" min="18" max="100" required>
+
+<select name="education" required>
+<option value="">Education</option>
+<option value="1">Some High School</option>
+<option value="2">High School</option>
+<option value="3">Some College</option>
+<option value="4">College Graduate</option>
+</select>
+
+<select name="currentSmoker">
+<option value="">Smoker</option>
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<input type="number" name="cigsPerDay" placeholder="Cigs Per Day">
+
+<select name="BPMeds">
+<option value="">BP Medicine</option>
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<select name="prevalentStroke">
+<option value="">Stroke History</option>
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<select name="prevalentHyp">
+<option value="">Previous Hypertension</option>
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<select name="diabetes">
+<option value="">Diabetes</option>
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<input type="number" name="totChol" placeholder="Cholesterol">
+
+<input type="number" name="BMI" placeholder="BMI">
+
+<input type="number" name="heartRate" placeholder="Heart Rate">
+
+<input type="number" name="glucose" placeholder="Glucose">
+
+</div>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction_text %}
+<div class="result">
+Prediction: {{ prediction_text }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
